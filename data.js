@@ -1,7 +1,7 @@
 let n = 0;
 const it = (name, price, photo, note) => ({ id: 'i' + ++n, name, price, photo, note });
 const PHONE = '201015861991';
-const PHONE_LOCAL = '010 158 619 91';
+const PHONE_LOCAL = '010 1586 1991';
 const NAME = 'دلع كرشك';
 const cats = [
   { id: 'baladi', title: 'سندوتشات بلدي', items: [
