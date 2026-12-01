@@ -1,4 +1,4 @@
-(function () {
+window.__startMenu = function () {
   var qty = {}, mode = 'delivery';
   var $ = function (id) { return document.getElementById(id); };
   var ar = function (n) { return n.toLocaleString('ar-EG'); };
@@ -10,11 +10,11 @@
   $('menu').innerHTML = cats.map(function (c) {
     return '<section class="cat" id="cat-' + c.id + '"><div class="cathead"><span class="orn"></span><h2>' + c.title + '</h2><span class="orn"></span></div><ul class="grid">' +
       c.items.map(function (i) {
-        return '<li id="it-' + i.id + '">' + (i.photo ? '<img class="ph" src="' + IMG[i.photo] + '" alt="' + i.name + '" loading="lazy" width="170" height="170">' : '<div class="ph ico" aria-hidden="true">🍽</div>') +
-          '<div class="nm">' + i.name + '</div><div class="row"><span class="pr">' + ar(i.price) + ' جنيه</span><span class="ctl"></span></div></li>';
+        return '<li id="it-' + i.id + '">' + (i.photoUrl ? '<img class="ph" src="' + i.photoUrl + '" alt="' + i.name + '" loading="lazy" width="170" height="170">' : i.photo ? '<img class="ph" src="' + IMG[i.photo] + '" alt="' + i.name + '" loading="lazy" width="170" height="170">' : '<div class="ph ico" aria-hidden="true">🍽</div>') +
+          '<div class="nm">' + i.name + '</div>' + (i.note ? '<div class="nt">' + i.note + '</div>' : '') + '<div class="row"><span class="pr">' + ar(i.price) + ' جنيه</span><span class="ctl"></span></div></li>';
       }).join('') + '</ul></section>';
   }).join('');
-  $('foot').innerHTML = '<b>' + NAME + ' · R.M</b><p>العاشر من رمضان · داخل السوق الحضاري الجديد بجوار الموقف</p><p>للطلب والتوصيل: <bdi dir="ltr">' + PHONE_LOCAL + '</bdi></p>';
+  $('foot').innerHTML = '<b>' + NAME + ' · R.M</b><p>العاشر من رمضان · داخل السوق الحضاري الجديد بجوار الموقف</p><p>للطلب والتوصيل: <bdi dir="ltr">' + PHONE_LOCAL + '</bdi></p>' + '<p class="alink"><a href="admin.html">إدارة</a></p>';
   function ctl(i) {
     var q = qty[i.id] || 0;
     return q > 0 ? '<span class="step"><button type="button" data-d="1" data-id="' + i.id + '" aria-label="زوّد">+</button><em>' + ar(q) + '</em><button type="button" data-d="-1" data-id="' + i.id + '" aria-label="قلّل">−</button></span>'
@@ -56,4 +56,4 @@
     else if (t.id === 'send') { var s = render(), p = problem(s); if (p) { e.preventDefault(); $('err').textContent = p; $('err').hidden = false; return; } t.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(message(s)); }
   });
   refresh(); render();
-})();
+};
