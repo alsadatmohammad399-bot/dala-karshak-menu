@@ -14,7 +14,7 @@ window.__startMenu = function () {
           '<div class="nm">' + i.name + '</div>' + (i.note ? '<div class="nt">' + i.note + '</div>' : '') + '<div class="row"><span class="pr">' + ar(i.price) + ' جنيه</span><span class="ctl"></span></div></li>';
       }).join('') + '</ul></section>';
   }).join('');
-  $('foot').innerHTML = '<b>' + NAME + ' · R.M</b><p>العاشر من رمضان · داخل السوق الحضاري الجديد بجوار الموقف</p><p>للطلب والتوصيل: <bdi dir="ltr">' + PHONE_LOCAL + '</bdi></p>' + '<p class="alink"><a href="admin.html">إدارة</a></p>';
+  $('foot').innerHTML = '<b>' + NAME + ' · R.M</b><p>العاشر من رمضان · داخل السوق الحضاري الجديد بجوار الموقف</p><p>للطلب والتوصيل: <bdi dir="ltr">' + PHONE_LOCAL + '</bdi></p>';
   function ctl(i) {
     var q = qty[i.id] || 0;
     return q > 0 ? '<span class="step"><button type="button" data-d="1" data-id="' + i.id + '" aria-label="زوّد">+</button><em>' + ar(q) + '</em><button type="button" data-d="-1" data-id="' + i.id + '" aria-label="قلّل">−</button></span>'
